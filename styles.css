@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f051d 0%, #290a25 50%, #4a0e2e 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    perspective: 1000px;
+}
+
+/* --- AMBIANCE PARTICULES (AGRANDIES & LUMINEUSES) --- */
+.love-atmosphere {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.love-particle {
+    position: absolute;
+    color: rgba(255, 105, 180, 0.75);
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 20, 147, 0.9)) drop-shadow(0 0 20px rgba(255, 20, 147, 0.4));
+    font-size: 1.6rem; /* Taille augmentée pour les cœurs */
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(105vh) translateX(0) scale(0.6) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(-10vh) translateX(var(--custom-x)) scale(var(--custom-scale)) rotate(360deg); opacity: 0; }
+}
+
+/* --- LOGIQUE CONTENEUR & FLOU GIVRÉ --- */
+.wrapper {
+    position: relative;
+    z-index: 10;
+    padding: 15px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.love-box {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    border-radius: 30px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.heart-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: heartBeat 1.2s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    filter: drop-shadow(0 0 15px #ff1493);
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.18); }
+}
+
+.love-title { font-size: 2.3rem; font-weight: 300; margin-bottom: 20px; }
+.name-highlight { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; color: #ff69b4; background: linear-gradient(45deg, #ff1493, #ffb6c1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.love-letter { font-size: 1.1rem; color: #f1f5f9; line-height: 1.8; margin-bottom: 25px; }
+
+.love-button {
+    width: 100%;
+    padding: 18px 32px;
+    background: linear-gradient(45deg, #ff1493, #da0060);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.love-button:active { transform: scale(0.95); }
+
+/* --- SUPER ALBUM PHOTO ANIMÉ 3D --- */
+.gallery-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: #ffb6c1;
+    margin-bottom: 35px;
+}
+
+.photo-album {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+.photo-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    width: 90%;
+    max-width: 280px;
+    opacity: 0;
+    transform: translateY(60px) scale(0.85) rotateX(15deg);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.1, 0.8, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* S'active dynamiquement avec le script */
+.photo-card.reveal {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg) rotate(var(--rot-deg));
+}
+
+.photo-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.photo-caption {
+    font-size: 0.85rem;
+    color: #ffb6c1;
+    margin-top: 12px;
+    font-style: italic;
+    transform: translateZ(20px);
+}
+
+.photo-card:active {
+    transform: scale(1.05) rotate(0deg) translateY(-5px) !important;
+    border-color: #ff1493;
+    box-shadow: 0 20px 40px rgba(255, 20, 147, 0.5);
+}
+
+.gallery-footer { font-size: 1rem; font-style: italic; color: #e2e8f0; line-height: 1.6; }
+.back-link { color: #ffb6c1; text-decoration: none; font-size: 0.9rem; opacity: 0.5; }
+
+/* Explosions géantes au clic */
+.burst-heart { position: absolute; pointer-events: none; font-size: 2.2rem; animation: burstAnimation 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; }
+@keyframes burstAnimation { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); opacity: 0; } }
